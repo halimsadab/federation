@@ -1736,7 +1736,7 @@ describe('authentication validations', () => {
         ],
         [
           'AUTHENTICATION_APPLIED_ON_INTERFACE',
-          `[S] Invalid use of ${directiveName} on interface "I": ${directiveName} cannot be applied on interfaces, interface objects or their fields`,
+          `[S] Invalid use of ${directiveName} on field "I.x": ${directiveName} cannot be applied on interfaces, interface fields and interface objects`,
         ],
         [
           'AUTHENTICATION_APPLIED_ON_INTERFACE',
