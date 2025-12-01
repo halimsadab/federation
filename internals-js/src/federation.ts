@@ -1875,7 +1875,7 @@ export class FederationBlueprint extends SchemaBlueprint {
       validateSizedFieldsAreValidLists(application, parent, errorCollector);
     }
 
-    // Validate @authenticated, @requireScopes and @policy
+    // Validate @authenticated, @requireScopes and @policy usage on interfaces and interface objects
     validateNoAuthenticationOnInterfaces(metadata, errorCollector);
 
     return errorCollector;
@@ -2941,7 +2941,7 @@ function validateNoAuthenticationOnInterfaces(metadata: FederationMetadata, erro
         return isInterfaceType(type) || isInterfaceObjectType(baseType(type));
       }
       function isAppliedOnInterfaceField(elem: SchemaElement<any, any>) {
-        return isFieldDefinition(elem) && isAppliedOnInterface(elem.parent);
+        return isFieldDefinition(elem) && isInterfaceType(elem.parent);
       }
 
       if (isAppliedOnInterface(element) || isAppliedOnInterfaceField(element)) {
